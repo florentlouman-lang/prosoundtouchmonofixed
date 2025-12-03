@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lecteur PRO MONO FIX</title>
+<link rel="stylesheet" href="./css/styles.css">
+<link rel="manifest" href="./manifest.json">
+</head>
+<body>
+<div class="card glass">
+<h2>🎧 Lecteur Audio PRO — MONO FIX</h2>
+<div id="waveform" class="glass wave"></div>
+
+<div class="controls row">
+<button id="playBtn" class="btn">▶️ Lecture</button>
+<button id="pauseBtn" class="btn">⏸️ Pause</button>
+<button id="stopBtn" class="btn">⏹️ Stop</button>
+</div>
+
+<div class="slider-block">
+<label>Vitesse : <span id="speedVal">1.00</span></label>
+<input id="speedSlider" class="slider" type="range" min="0.25" max="4" step="0.01" value="1">
+</div>
+
+<div class="slider-block">
+<label>Hauteur : <span id="pitchVal">0</span> demi-ton</label>
+<input id="pitchSlider" class="slider" type="range" min="-12" max="12" step="1" value="0">
+</div>
+
+<h3>Playlist</h3>
+<div id="playlist" class="card glass"></div>
+
+<button id="addAudioBtn" class="btn">➕ Ajouter un fichier</button>
+</div>
+
+<script src="https://unpkg.com/wavesurfer.js"></script>
+<script src="https://unpkg.com/soundtouchjs"></script>
+<script src="./js/script.js"></script>
+
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');
+</script>
+</body></html>
